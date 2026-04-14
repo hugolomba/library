@@ -1,7 +1,7 @@
 public class Book {
 
-    private String title;
-    private String author;
+    private final String title;
+    private final String author;
     private boolean available;
 
     public Book(String title, String author) {
@@ -17,7 +17,6 @@ public class Book {
     public String getAuthor() {
         return author;
     }
-
 
     public boolean isAvailable() {
         return available;
