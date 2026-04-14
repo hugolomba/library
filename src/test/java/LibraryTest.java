@@ -41,8 +41,21 @@ public class LibraryTest {
         Book book = new Book("Test", "Test");
         library.borrowBook(book);
         library.returnBook(book);
-
         assertTrue(book.isAvailable());
+    }
 
+    @Test
+    public void shouldReturnNumberOfAvailableBooks() {
+        Book book1 = new Book("Book 1", "Author");
+        Book book2 = new Book("Book 2", "Author");
+        Book book3 = new Book("Book 3", "Author");
+
+        library.add(book1);
+        library.add(book2);
+        library.add(book3);
+
+        library.borrowBook(book1);
+
+        assertEquals(2, library.getAvailableBooks());
     }
 }

@@ -36,7 +36,16 @@ public class Library {
         }
     }
 
+    public int getAvailableBooks() {
+        int count = 0;
 
+        for (Book book: this.libraryStorage) {
+            if (book.isAvailable()) {
+                count++;
+            }
+        }
+        return count;
+    }
 
 
 
