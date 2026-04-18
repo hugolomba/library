@@ -63,7 +63,7 @@ public class Library {
 
             if (book.isAvailable()) {
                 book.borrow();
-                System.out.println("The book " + book.getTitle() + " has successfully borrowed to you!");
+                System.out.println("The book " + book.getTitle() + " has been successfully borrowed to you!");
 
             } else {
                 System.out.println("This book is not available!");

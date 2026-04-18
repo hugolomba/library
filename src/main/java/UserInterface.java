@@ -25,17 +25,19 @@ public class UserInterface {
             }
 
             switch (userInput) {
-                case "1":
+                case "1": {
                     System.out.println("All Books: ");
                     library.printBooks();
                     break;
+                }
 
-                case "2":
+                case "2": {
                     System.out.println("Available Books: ");
                     library.printAvailableBooks();
                     break;
+                }
 
-                case "3":
+                case "3": {
                     System.out.println("Insert the title of the book you want to borrow:");
                     String searchedTitle = scanner.nextLine();
 
@@ -58,18 +60,40 @@ public class UserInterface {
 
 
                     break;
+                }
 
-                case "4":
+                case "4": {
+                    System.out.println("Insert the title of the book you want to borrow:");
+                    String searchedTitle = scanner.nextLine();
+
+                    // find the book
+                    Book foundBook = library.findBook(searchedTitle);
+                    if (foundBook == null) {
+                        System.out.println("Sorry, we do not have this book.");
+                    }
+
+                    if (!foundBook.isAvailable()) {
+                        System.out.println("We found the book: " + foundBook.getTitle() + ", " + foundBook.getAuthor() + "\n" + "Do you want to return this book? [Y/N]");
+                        String userAnswer = scanner.nextLine();
+
+                        if (userAnswer.toLowerCase().equals("y")) {
+                            library.returnBook(foundBook);
+                        }
+                    } else {
+                        System.out.println("We found the book : " + foundBook.getTitle() + ", " + foundBook.getAuthor() + " but you did not borrow it.");
+                    }
+                    break;
+                }
 
 
-
-                case "5":
+                case "5": {
                     System.out.println("Title");
                     String inputTitle = scanner.nextLine();
                     System.out.println("Author");
                     String inputAuthor = scanner.nextLine();
                     library.add(new Book(inputTitle, inputAuthor));
                     break;
+                }
             }
 
 
@@ -82,7 +106,7 @@ public class UserInterface {
     }
 
     public void greetings() {
-        System.out.println("Welcome!" + "\n" + "Your library has " + library.getSize() + (library.getSize() > 1 ? " registered books." : " registered book.") + " and " + library.getAvailableBooks() + (library.getAvailableBooks() > 1 ? " books available" : " book available"));
+        System.out.println("Welcome!" + "\n" + "Your library has " + library.getSize() + (library.getSize() > 1 ? " registered books" : " registered book") + " and " + library.getAvailableBooks() + (library.getAvailableBooks() > 1 ? " of them are available" : " of them is available"));
     }
 
     public void printMenu() {
