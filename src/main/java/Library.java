@@ -59,23 +59,15 @@ public class Library {
         libraryStorage.add(book);
     }
 
-    public void borrowBook(String title) {
+    public void borrowBook(Book book) {
 
-        Book foundBook = findBook(title);
-
-        if (foundBook == null) {
-            System.out.println("Sorry, we don't have this book");
-        } else {
-            if (foundBook.isAvailable()) {
-                foundBook.borrow();
-                System.out.println("The book " + foundBook.getTitle() + " has successfully borrowed to you!");
+            if (book.isAvailable()) {
+                book.borrow();
+                System.out.println("The book " + book.getTitle() + " has successfully borrowed to you!");
 
             } else {
                 System.out.println("This book is not available!");
             }
-        }
-
-
     }
 
     public void returnBook(Book book) {
@@ -118,6 +110,8 @@ public class Library {
         }
         return null;
     }
+
+
 
 
 

@@ -39,7 +39,24 @@ public class UserInterface {
                     System.out.println("Insert the title of the book you want to borrow:");
                     String searchedTitle = scanner.nextLine();
 
-                    library.borrowBook(searchedTitle);
+                    // find the book
+                    Book foundBook = library.findBook(searchedTitle);
+                    if (foundBook == null) {
+                        System.out.println("Sorry, we do not have this book.");
+                    }
+
+                    if (foundBook.isAvailable()) {
+                        System.out.println("We found the book: " + foundBook.getTitle() + ", " + foundBook.getAuthor() + "\n" + "Do you want to borrow this book? [Y/N]");
+                        String userAnswer = scanner.nextLine();
+
+                        if (userAnswer.toLowerCase().equals("y")) {
+                            library.borrowBook(foundBook);
+                        }
+                    } else {
+                        System.out.println("We found the book : " + foundBook.getTitle() + ", " + foundBook.getAuthor() + " but it is not available");
+                    }
+
+
                     break;
 
                 case "4":
