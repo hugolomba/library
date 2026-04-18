@@ -14,6 +14,7 @@ public class Library {
 
     public Library() {
         this.libraryStorage = new ArrayList<>();
+        loadFromFile();
     }
 
     public void loadFromFile() {
@@ -26,17 +27,7 @@ public class Library {
                 String author = parts[1];
                 boolean available = Boolean.parseBoolean(parts[2]);
 
-                libraryStorage.add(new Book(title, author, available))
-                // Example: "Title,Author,Year"
-//                String[] parts = line.split(",");
-//
-//                String title = parts[0];
-//                String author = parts[1];
-//                int year = Integer.parseInt(parts[2]);
-
-                System.out.println(line);
-
-
+                libraryStorage.add(new Book(title, author, available));
             }
 
         } catch (IOException e) {

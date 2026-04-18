@@ -10,25 +10,25 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         UserInterface ui = new UserInterface(scanner);
 
-        try {
-            List<String> lines = Files.readAllLines(Paths.get("library.txt"));
-
-            for (String line : lines) {
-                // Example: "Title,Author,Year"
-//                String[] parts = line.split(",");
+//        try {
+//            List<String> lines = Files.readAllLines(Paths.get("library.txt"));
 //
-//                String title = parts[0];
-//                String author = parts[1];
-//                int year = Integer.parseInt(parts[2]);
-
-                System.out.println(line);
-
-
-            }
-
-        } catch (IOException e) {
-            System.out.println("Error reading file: " + e.getMessage());
-        }
+//            for (String line : lines) {
+//                // Example: "Title,Author,Year"
+////                String[] parts = line.split(",");
+////
+////                String title = parts[0];
+////                String author = parts[1];
+////                int year = Integer.parseInt(parts[2]);
+//
+//                System.out.println(line);
+//
+//
+//            }
+//
+//        } catch (IOException e) {
+//            System.out.println("Error reading file: " + e.getMessage());
+//        }
 
 //        write in file
 //

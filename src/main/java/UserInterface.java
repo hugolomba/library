@@ -14,6 +14,7 @@ public class UserInterface {
         library = new Library();
 
         while (true) {
+
             greetings();
             printMenu();
             String userInput = scanner.nextLine();
