@@ -20,6 +20,7 @@ public class UserInterface {
             String userInput = scanner.nextLine();
 
             if (userInput.equals("6")) {
+                library.saveToFile();
                 break;
             }
 

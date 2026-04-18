@@ -1,3 +1,4 @@
+import java.io.FileWriter;
 import java.util.ArrayList;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,6 +33,21 @@ public class Library {
 
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+
+    public void saveToFile() {
+        System.out.println("Start saving your books...");
+        try (FileWriter fileWriter = new FileWriter("library.csv", false)) {
+            for (Book book : libraryStorage) {
+                String line = book.getTitle() + "," + book.getAuthor() + "," + book.isAvailable() + "\n";
+                fileWriter.write(line);
+            }
+
+            System.out.println("All the books have been saved!");
+
+        } catch (IOException e) {
+            System.out.println("Error saving file: " + e.getMessage());
         }
     }
 
