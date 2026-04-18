@@ -8,12 +8,7 @@ public class LibraryTest {
 
     @BeforeEach
     void setup(){
-        library = new Library("Test Name");
-    }
-
-    @Test
-    public void shouldHaveAName(){
-        assertEquals("Test Name", library.getName());
+        library = new Library();
     }
 
     @Test
@@ -31,7 +26,7 @@ public class LibraryTest {
     public void bookShouldNotBeAvailableAfterBorrowed() {
         Book book = new Book("Test", "Test");
 
-        library.borrowBook(book);
+        library.borrowBook(book.getTitle());
 
         assertFalse(book.isAvailable());
     }
@@ -39,7 +34,7 @@ public class LibraryTest {
     @Test
     public void bookShouldBeAvailableAfterReturned() {
         Book book = new Book("Test", "Test");
-        library.borrowBook(book);
+        library.borrowBook(book.getTitle());
         library.returnBook(book);
         assertTrue(book.isAvailable());
     }
@@ -54,7 +49,7 @@ public class LibraryTest {
         library.add(book2);
         library.add(book3);
 
-        library.borrowBook(book1);
+        library.borrowBook(book1.getTitle());
 
         assertEquals(2, library.getAvailableBooks());
     }

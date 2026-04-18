@@ -29,4 +29,10 @@ public class Book {
     public void returnBook() {
         this.available = true;
     }
+
+    @Override
+    public String toString() {
+
+        return "Title: " + this.title + ", Author: " + this.author;
+    }
 }
