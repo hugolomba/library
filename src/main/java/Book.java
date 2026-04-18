@@ -10,6 +10,12 @@ public class Book {
         this.available = true;
     }
 
+    public Book(String title, String author, boolean available) {
+        this.title = title;
+        this.author = author;
+        this.available = available;
+    }
+
     public String getTitle() {
         return title;
     }

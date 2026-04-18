@@ -10,7 +10,7 @@ public class UserInterface {
     }
 
     public void start() {
-        System.out.println("Welcome! Please type the name of your library:");
+
         library = new Library();
 
         while (true) {
@@ -63,7 +63,7 @@ public class UserInterface {
     }
 
     public void greetings() {
-        System.out.println("Welcome to " + library.getName() + "!" + "\n" + "Your library has " + library.getSize() + (library.getSize() > 1 ? " registered books." : " registered book.") + " and " + library.getAvailableBooks() + (library.getAvailableBooks() > 1 ? " books available" : " book available"));
+        System.out.println("Welcome!" + "\n" + "Your library has " + library.getSize() + (library.getSize() > 1 ? " registered books." : " registered book.") + " and " + library.getAvailableBooks() + (library.getAvailableBooks() > 1 ? " books available" : " book available"));
     }
 
     public void printMenu() {

@@ -5,7 +5,7 @@ import java.nio.file.Paths;
 
 import java.io.File;
 import java.io.IOException;
-
+import java.util.List;
 
 
 public class Library {
@@ -14,6 +14,34 @@ public class Library {
 
     public Library() {
         this.libraryStorage = new ArrayList<>();
+    }
+
+    public void loadFromFile() {
+        try {
+            List<String> lines = Files.readAllLines(Paths.get("library.csv"));
+
+            for (String line : lines) {
+                String[] parts = line.split(",");
+                String title = parts[0];
+                String author = parts[1];
+                boolean available = Boolean.parseBoolean(parts[2]);
+
+                libraryStorage.add(new Book(title, author, available))
+                // Example: "Title,Author,Year"
+//                String[] parts = line.split(",");
+//
+//                String title = parts[0];
+//                String author = parts[1];
+//                int year = Integer.parseInt(parts[2]);
+
+                System.out.println(line);
+
+
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
     }
 
     public int getSize() {
